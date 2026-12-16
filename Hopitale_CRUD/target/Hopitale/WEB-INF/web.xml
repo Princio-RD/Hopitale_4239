@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Hopitale</display-name>
+
+    <!-- Package des controleurs du projet -->
+    <context-param>
+        <param-name>packageToScan</param-name>
+        <param-value>mg.itu.p4239.controllers</param-value>
+    </context-param>
+
+    <!-- Role par defaut si @Role est vide -->
+    <context-param>
+        <param-name>security.default.role</param-name>
+        <param-value>USER</param-value>
+    </context-param>
+
+    <!-- Encodage UTF-8 des formulaires (accents) -->
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>mg.itu.p4239.controllers.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+</web-app>
